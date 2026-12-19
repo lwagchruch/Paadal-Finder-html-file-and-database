@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101411">
+<title>Paadal Finder · Tamil Christian Songs</title>
+<style>
+:root{color-scheme:dark;--bg:#101411;--panel:#1a211d;--panel2:#222b25;--line:#303b33;--text:#f2f6f2;--muted:#a8b5aa;--green:#9de2b5;--green2:#244a32;--gold:#e6c77b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2a20 0,#101411 48%);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Noto Sans Tamil",sans-serif;min-height:100vh}
+.wrap{max-width:680px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 22px}.brand{font-weight:800;font-size:23px;letter-spacing:-.5px}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:12px;margin-top:2px}.pill{font-size:11px;border:1px solid #3b5944;color:var(--green);border-radius:99px;padding:5px 9px}
+h1{font-size:25px;line-height:1.2;margin:0 0 7px}p{color:var(--muted);margin:0}.hero{margin-bottom:18px}
+.searchcard,.section,.result{background:rgba(26,33,29,.96);border:1px solid var(--line);border-radius:22px}
+.searchcard{padding:16px;margin-bottom:16px}.field{display:flex;gap:8px;align-items:center;background:#111813;border:1px solid #344238;border-radius:14px;padding:0 13px;margin-top:12px}.field input{background:none;border:0;outline:0;color:var(--text);width:100%;min-width:0;padding:15px 0;font-size:16px}.field input::placeholder{color:#839187}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:13px 12px;font-weight:700}.mic{background:var(--green);color:#102016}.sing{background:#2b3730;color:#e5f4e9;border:1px solid #405347}.mic.active{background:#e8b1a7;color:#28110e}.smallrow{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted);font-size:12px}.status{color:var(--green);min-height:18px}
+h2{font-size:16px;margin:0}.section{padding:15px;margin-top:15px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.count{font-size:12px;color:var(--muted)}
+.result{padding:14px;margin-top:9px}.resulttop{display:flex;justify-content:space-between;gap:10px;align-items:start}.songtitle{font-weight:750;font-size:17px}.meta{font-size:12px;color:var(--muted);margin-top:3px}.match{font-size:11px;color:var(--green);background:#213a29;padding:4px 8px;border-radius:99px;white-space:nowrap}.lyric{margin-top:10px;color:#dce8de;font-size:15px;white-space:pre-wrap}.open{margin-top:11px;background:#29352d;color:var(--green);padding:9px 12px;font-size:13px}
+.empty{padding:25px 12px;text-align:center;color:var(--muted);font-size:14px}.bottom{display:flex;gap:8px;margin-top:15px}.secondary{background:#222b25;color:#dce8de;border:1px solid var(--line);flex:1}.foot{color:#7f8d82;font-size:11px;text-align:center;margin:18px 8px 0}.notice{font-size:12px;color:#d8c58e;background:#302b1d;border:1px solid #50452a;border-radius:12px;padding:10px;margin-top:12px}
+dialog{background:#19211b;color:var(--text);border:1px solid #435247;border-radius:20px;width:min(92vw,560px);padding:20px}dialog::backdrop{background:#000b}.dialogactions{display:flex;gap:8px;margin-top:16px}dialog button{flex:1}.close{background:#2a352d;color:#fff}.primary{background:var(--green);color:#102016}textarea{width:100%;min-height:100px;background:#101813;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font:inherit;margin-top:10px}
+@media(min-width:600px){.wrap{padding-top:35px}.actions{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><div class="brand">Paadal <span>Finder</span></div><div class="sub">TAMIL CHRISTIAN SONG SEARCH</div></div><div class="pill">MOBILE EDITION</div></header>
+<div class="hero"><h1>Find a song from any line.</h1><p>Speak, sing a line, or type a few Tamil words.</p></div>
+<main>
+<div class="searchcard">
+  <div style="font-weight:700">Search your song library</div>
+  <div class="field"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="பாடல் வரியைத் தட்டச்சு செய்யுங்கள்…" autocomplete="off"></div>
+  <div class="actions"><button class="mic" id="speakBtn">🎙 Speak a line</button><button class="sing" id="singBtn">♫ Try singing</button></div>
+  <div class="smallrow"><span id="status" class="status">Ready to search</span><span id="speechSupport"></span></div>
+  <div class="notice">Singing mode is experimental: the browser's speech recogniser may catch sung words, but this is not melody recognition. A dedicated sung-audio recogniser can be added in a later version.</div>
+</div>
+<div class="section">
+ <div class="sectionhead"><h2>Matching songs</h2><span class="count" id="count">Loading song library…</span></div>
+ <div id="results"></div>
+</div>
+<div class="bottom"><button class="secondary" id="importBtn">＋ Import Holyrics songs</button><button class="secondary" id="helpBtn">How to export?</button></div>
+<div class="foot">Holyrics library · 4,727 songs</div>
+</main>
+</div>
+<input type="file" id="fileInput" accept=".json,.txt,.csv,.jsn" hidden>
+<dialog id="helpDialog">
+<h2>Prepare your Holyrics song export</h2>
+<p style="margin-top:9px">Export your song library from Holyrics in JSON, TXT or CSV if those formats are available in your version. Then use <b>Import Holyrics songs</b> here.</p>
+<p style="margin-top:9px">For best results, each song should have a title and its full lyrics. Keep stanza and chorus line breaks where possible. If Holyrics only offers its own backup format, send a sample file so the importer can be adapted.</p>
+<div class="dialogactions"><button class="primary" id="okHelp">Got it</button></div>
+</dialog>
+<dialog id="songDialog"><div id="songDetail"></div><div class="dialogactions"><button class="close" id="closeSong">Close</button></div></dialog>
+<script>
+let songs=[]; // loaded from companion database
+let recognition=null, currentMode="speak";
+const $=id=>document.getElementById(id);
+function norm(s){return (s||"").toLocaleLowerCase().normalize("NFC").replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim()}
+function score(query,text){
+ const q=norm(query), t=norm(text); if(!q||!t)return 0;
+ if(t.includes(q))return 1;
+ const qt=q.split(" ").filter(Boolean), tt=new Set(t.split(" "));
+ let hits=qt.filter(w=>tt.has(w)).length;
+ // Small tolerance for speech-recognition spelling differences.
+ return hits/Math.max(qt.length,1);
+}
+function findMatches(q){
+ const ranked=songs.map(s=>{let lines=(s.lyrics||"").split(/\n+/);let best=0,matched="";
+ for(const line of lines){let sc=score(q,line);if(sc>best){best=sc;matched=line}}
+ let whole=score(q,s.lyrics);if(whole>best){best=whole;matched=s.lyrics.split(/\n+/).find(l=>score(q,l)>0)||s.lyrics}
+ return {...s,best,matched};}).filter(s=>s.best>=0.34).sort((a,b)=>b.best-a.best).slice(0,30);
+ render(ranked,q);
+}
+function render(items,q=""){
+ $("count").textContent=q?`${items.length} possible match${items.length===1?"":"es"}`:`${songs.length} songs loaded`;
+ const host=$("results");host.innerHTML="";
+ if(!items.length){host.innerHTML=`<div class="empty">${q?"No close match found. Try a longer line or type a few different words.":"Search results will appear here."}</div>`;return}
+ items.forEach(s=>{
+  const el=document.createElement("div");el.className="result";
+  const top=document.createElement("div");top.className="resulttop";
+  const left=document.createElement("div");
+  const title=document.createElement("div");title.className="songtitle";title.textContent=s.title||"Untitled song";
+  const meta=document.createElement("div");meta.className="meta";meta.textContent=[s.artist,s.author,s.number,s.category].filter(Boolean).join(" · ")||"Tamil Christian song";
+  left.append(title,meta);
+  const match=document.createElement("span");match.className="match";match.textContent=q?`${Math.round(s.best*100)}% text match`:"Library";
+  top.append(left,match);
+  const lyric=document.createElement("div");lyric.className="lyric";lyric.textContent=s.matched||((s.lyrics||"").split("\n")[0]||"");
+  const open=document.createElement("button");open.className="open";open.textContent="View complete song";open.onclick=()=>showSong(s);
+  el.append(top,lyric,open);host.append(el);
+ });
+}
+function showSong(s){$("songDetail").innerHTML="";let h=document.createElement("h2");h.textContent=s.title||"Untitled song";let p=document.createElement("p");p.style.marginTop="8px";p.style.whiteSpace="pre-wrap";p.textContent=s.lyrics||"";$("songDetail").append(h,p);$("songDialog").showModal()}
+async function startRecognition(mode){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!window.isSecureContext){$("status").textContent="Microphone needs a secure HTTPS website. This file preview/local file cannot request access.";return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("status").textContent="This browser does not expose microphone access. Open the app in Chrome on Android over HTTPS.";return}
+ if(!SR){$("status").textContent="Speech recognition is unavailable in this browser. Try current Chrome on Android.";return}
+ if(recognition){try{recognition.stop()}catch(e){} recognition=null}
+ $("status").textContent="Requesting microphone permission…";
+ let stream;
+ try{
+   stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   stream.getTracks().forEach(track=>track.stop());
+ }catch(err){
+   const reason=err.name==="NotAllowedError"?"Microphone access is blocked or denied. Check this site's microphone permission in your browser settings.":err.name==="NotFoundError"?"No microphone was found on this device.":err.name==="NotReadableError"?"The microphone is busy in another app. Close it and try again.":"Could not access microphone ("+(err.name||"unknown error")+").";
+   $("status").textContent=reason;return;
+ }
+ currentMode=mode;recognition=new SR();recognition.lang="ta-IN";recognition.continuous=false;recognition.interimResults=true;recognition.maxAlternatives=4;
+ $("status").textContent=mode==="sing"?"Listening for sung words…":"Listening…";$("speakBtn").classList.toggle("active",mode==="speak");$("singBtn").classList.toggle("active",mode==="sing");
+ recognition.onresult=e=>{let finalText="",interim="";for(let i=e.resultIndex;i<e.results.length;i++){let t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t;else interim+=t}
+ $("query").value=(finalText||interim).trim();if(finalText){$("status").textContent="Searching recognised Tamil words…";findMatches(finalText)}else $("status").textContent="Hearing: "+interim};
+ recognition.onerror=e=>{$("status").textContent=e.error==="not-allowed"?"Speech recognition was blocked by the browser. Check microphone permission and retry.":"Voice recognition issue: "+e.error};
+ recognition.onend=()=>{$("speakBtn").classList.remove("active");$("singBtn").classList.remove("active");if($("status").textContent==="Listening…"||$("status").textContent==="Listening for sung words…")$("status").textContent="Listening stopped."};
+ try{recognition.start()}catch(err){$("status").textContent="Could not start speech recognition. Please try again."}
+}
+$("speakBtn").onclick=()=>startRecognition("speak");$("singBtn").onclick=()=>startRecognition("sing");
+
+$("importBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const raw=await f.text();let parsed;
+ if(f.name.toLowerCase().endsWith(".json"))parsed=JSON.parse(raw);
+ else if(f.name.toLowerCase().endsWith(".csv"))parsed=parseCSV(raw);
+ else parsed=parseText(raw);
+ const arr=normaliseSongs(parsed);
+ if(!arr.length)throw new Error("No songs were recognised. Please check the file format.");
+ songs=arr;$("status").textContent=`Imported ${songs.length} songs successfully.`;$("query").value="";render([]);
+ }catch(err){$("status").textContent="Import failed: "+err.message}
+ e.target.value="";
+};
+function normaliseSongs(data){
+ let arr=Array.isArray(data)?data:(data.songs||data.items||data.data||[]);
+ if(!Array.isArray(arr))return [];
+ return arr.map((x,i)=>{
+  if(typeof x==="string")return {id:i,title:"Song "+(i+1),lyrics:x};
+  const lyricValue=x.lyrics;const lyricText=typeof lyricValue==="string"?lyricValue:(lyricValue?.full_text||((lyricValue?.paragraphs||[]).map(p=>p.text||"").join("\n")));return {id:x.id??i,title:x.title||x.name||x.songName||x.song_name||x.titulo||"Song "+(i+1),artist:x.artist||"",author:x.author||"",number:x.number||x.code||x.songNumber||"",category:x.category||x.type||"",lyrics:lyricText||x.text||x.content||x.words||x.songLyrics||""};
+ }).filter(x=>x.lyrics);
+}
+function parseText(raw){
+ // Plain text convention: separate songs with a line containing ===; first line is title.
+ return raw.split(/^\s*={3,}\s*$/m).map(block=>{let lines=block.trim().split(/\r?\n/);return {title:lines.shift()||"Untitled song",lyrics:lines.join("\n")}});
+}
+function parseCSV(raw){
+ const rows=raw.trim().split(/\r?\n/).map(line=>line.split(",").map(v=>v.trim().replace(/^"|"$/g,"")));
+ const headers=rows.shift().map(h=>h.toLowerCase());
+ return rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||""])));
+}
+$("helpBtn").onclick=()=>$("helpDialog").showModal();$("okHelp").onclick=()=>$("helpDialog").close();$("closeSong").onclick=()=>$("songDialog").close();
+$("speechSupport").textContent=(window.SpeechRecognition||window.webkitSpeechRecognition)?(window.isSecureContext?"Voice API available":"HTTPS required for microphone") : "Try Chrome for voice search";
+let searchTimer;
+$("query").addEventListener("input",e=>{clearTimeout(searchTimer);const q=e.target.value.trim();searchTimer=setTimeout(()=>q?findMatches(q):render([]),180)});
+async function loadHolyricsLibrary(){
+ try{
+  $("status").textContent="Loading your Holyrics song library…";
+  const response=await fetch("./paadal_finder_database.json");
+  if(!response.ok)throw new Error("Database file not found beside the app HTML.");
+  const data=await response.json();songs=normaliseSongs(data);
+  $("status").textContent=`Ready · ${songs.length.toLocaleString()} Holyrics songs loaded`;
+  render([]);
+ }catch(err){
+  $("status").textContent="Could not auto-load database. Host both files in the same folder, or import the JSON manually.";
+  render([]);
+ }
+}
+loadHolyricsLibrary();
+</script>
+</body>
+</html>
