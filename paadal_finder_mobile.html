@@ -1,0 +1,1090 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101411">
+
+<title>Voice Song Search · Tamil Christian Songs</title>
+
+<meta name="description" content="Voice Song Search helps you find Tamil Christian songs easily. Speak, sing, or type a lyric line to discover matching songs from the song library.">
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#101411;
+  --panel:#1a211d;
+  --panel2:#222b25;
+  --line:#303b33;
+  --text:#f2f6f2;
+  --muted:#a8b5aa;
+  --green:#9de2b5;
+  --green2:#244a32;
+  --gold:#e6c77b
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#1b2a20 0,#101411 48%);
+  color:var(--text);
+  font:16px/1.45 system-ui,-apple-system,"Noto Sans Tamil",sans-serif;
+  min-height:100vh
+}
+
+.wrap{
+  max-width:680px;
+  margin:auto;
+  padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:4px 2px 22px
+}
+
+.brand{
+  font-weight:800;
+  font-size:23px;
+  letter-spacing:-.5px
+}
+
+.brand span{color:var(--green)}
+
+.sub{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:2px
+}
+
+.pill{
+  font-size:11px;
+  border:1px solid #3b5944;
+  color:var(--green);
+  border-radius:99px;
+  padding:5px 9px
+}
+
+h1{
+  font-size:25px;
+  line-height:1.2;
+  margin:0 0 7px
+}
+
+p{color:var(--muted);margin:0}
+
+.hero{margin-bottom:18px}
+
+.searchcard,.section,.result{
+  background:rgba(26,33,29,.96);
+  border:1px solid var(--line);
+  border-radius:22px
+}
+
+.searchcard{
+  padding:16px;
+  margin-bottom:16px
+}
+
+.field{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  background:#111813;
+  border:1px solid #344238;
+  border-radius:14px;
+  padding:0 13px;
+  margin-top:12px
+}
+
+.field input{
+  background:none;
+  border:0;
+  outline:0;
+  color:var(--text);
+  width:100%;
+  min-width:0;
+  padding:15px 0;
+  font-size:16px
+}
+
+.field input::placeholder{color:#839187}
+
+.actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:11px
+}
+
+button{
+  font:inherit;
+  cursor:pointer;
+  border:0;
+  border-radius:14px;
+  padding:13px 12px;
+  font-weight:700
+}
+
+.mic{
+  background:var(--green);
+  color:#102016
+}
+
+.sing{
+  background:#2b3730;
+  color:#e5f4e9;
+  border:1px solid #405347
+}
+
+.mic.active{
+  background:#e8b1a7;
+  color:#28110e
+}
+
+.smallrow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:12px;
+  color:var(--muted);
+  font-size:12px;
+  gap:8px
+}
+
+.status{
+  color:var(--green);
+  min-height:18px
+}
+
+h2{font-size:16px;margin:0}
+
+.section{
+  padding:15px;
+  margin-top:15px
+}
+
+.sectionhead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px
+}
+
+.count{
+  font-size:12px;
+  color:var(--muted)
+}
+
+.result{
+  padding:14px;
+  margin-top:9px
+}
+
+.resulttop{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:start
+}
+
+.songtitle{
+  font-weight:750;
+  font-size:17px
+}
+
+.meta{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:3px
+}
+
+.match{
+  font-size:11px;
+  color:var(--green);
+  background:#213a29;
+  padding:4px 8px;
+  border-radius:99px;
+  white-space:nowrap
+}
+
+.lyric{
+  margin-top:10px;
+  color:#dce8de;
+  font-size:15px;
+  white-space:pre-wrap
+}
+
+.open{
+  margin-top:11px;
+  background:#29352d;
+  color:var(--green);
+  padding:9px 12px;
+  font-size:13px
+}
+
+.empty{
+  padding:25px 12px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px
+}
+
+.foot{
+  color:#7f8d82;
+  font-size:11px;
+  text-align:center;
+  margin:18px 8px 0
+}
+
+.notice{
+  font-size:12px;
+  color:#d8c58e;
+  background:#302b1d;
+  border:1px solid #50452a;
+  border-radius:12px;
+  padding:10px;
+  margin-top:12px
+}
+
+dialog{
+  background:#19211b;
+  color:var(--text);
+  border:1px solid #435247;
+  border-radius:20px;
+  width:min(92vw,560px);
+  padding:20px;
+  max-height:85vh;
+  overflow-y:auto
+}
+
+dialog::backdrop{background:#000b}
+
+.dialogactions{
+  display:flex;
+  gap:8px;
+  margin-top:16px
+}
+
+dialog button{flex:1}
+
+.close{
+  background:#2a352d;
+  color:#fff
+}
+
+@media(min-width:600px){
+  .wrap{padding-top:35px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="brand">Voice <span>Song Search</span></div>
+    <div class="sub">TAMIL CHRISTIAN SONG FINDER</div>
+  </div>
+  <div class="pill">VOICE EDITION</div>
+</header>
+
+<div class="hero">
+  <h1>Find your song with your voice.</h1>
+  <p>
+    Voice Song Search helps you discover Tamil Christian songs
+    by speaking, singing, or typing a few words from the lyrics.
+    Simply enter a line you remember and find the matching song
+    from the library.
+  </p>
+</div>
+
+<main>
+
+<div class="searchcard">
+
+  <div style="font-weight:700">
+    Search your song library
+  </div>
+
+  <div class="field">
+    <span aria-hidden="true">⌕</span>
+    <input
+      id="query"
+      type="search"
+      placeholder="பாடல் வரியைத் தட்டச்சு செய்யுங்கள்…"
+      autocomplete="off">
+  </div>
+
+  <div class="actions">
+    <button class="mic" id="speakBtn">
+      🎙 Speak a line
+    </button>
+
+    <button class="sing" id="singBtn">
+      ♫ Try singing
+    </button>
+  </div>
+
+  <div class="smallrow">
+    <span id="status" class="status">Ready to search</span>
+    <span id="speechSupport"></span>
+  </div>
+
+  <div class="notice">
+    Singing mode is experimental. The browser attempts to
+    recognise sung Tamil words, but does not recognise melody.
+  </div>
+
+</div>
+
+<div class="section">
+
+  <div class="sectionhead">
+    <h2>Matching songs</h2>
+    <span class="count" id="count">
+      Loading song library…
+    </span>
+  </div>
+
+  <div id="results"></div>
+
+</div>
+
+</main>
+
+<div class="foot">
+  Voice Song Search · Tamil Christian Songs
+</div>
+
+</div>
+
+<dialog id="songDialog">
+  <div id="songDetail"></div>
+
+  <div class="dialogactions">
+    <button class="close" id="closeSong">
+      Close
+    </button>
+  </div>
+</dialog>
+
+<script>
+
+// ============================================
+// DATABASE
+// ============================================
+
+let songs = [];
+
+let recognition = null;
+let currentMode = "speak";
+
+const $ = id => document.getElementById(id);
+
+
+// ============================================
+// TEXT NORMALISATION
+// ============================================
+
+function norm(s) {
+  return (s || "")
+    .toLocaleLowerCase()
+    .normalize("NFC")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+
+// ============================================
+// WORD SPELLING DISTANCE
+// ============================================
+
+function editDistance(a, b) {
+
+  const x = Array.from(a);
+  const y = Array.from(b);
+
+  if (Math.abs(x.length - y.length) > 1) return 2;
+
+  let prev = Array.from(
+    {length: y.length + 1},
+    (_, i) => i
+  );
+
+  for (let i = 1; i <= x.length; i++) {
+
+    const curr = [i];
+
+    for (let j = 1; j <= y.length; j++) {
+
+      curr[j] = Math.min(
+        curr[j - 1] + 1,
+        prev[j] + 1,
+        prev[j - 1] +
+        (x[i - 1] === y[j - 1] ? 0 : 1)
+      );
+
+    }
+
+    prev = curr;
+  }
+
+  return prev[y.length];
+}
+
+
+// ============================================
+// FUZZY WORD MATCHING
+// ============================================
+
+function wordMatches(a, b) {
+
+  if (a === b) return true;
+
+  if (
+    Array.from(a).length < 4 ||
+    Array.from(b).length < 4
+  ) return false;
+
+  return editDistance(a, b) <= 1;
+}
+
+
+// ============================================
+// LYRIC LINE SCORING
+// ============================================
+
+function lineScore(query, line) {
+
+  const q = norm(query);
+  const t = norm(line);
+
+  if (!q || !t) return 0;
+
+  // Exact phrase gets highest priority
+  if (t.includes(q)) return 1;
+
+  const queryWords = [...new Set(q.split(" "))];
+  const lineWords = t.split(" ");
+
+  let matched = 0;
+
+  for (const word of queryWords) {
+
+    if (
+      lineWords.some(existing =>
+        wordMatches(word, existing)
+      )
+    ) {
+      matched++;
+    }
+
+  }
+
+  const coverage = matched / queryWords.length;
+
+  // Single-word searches require exact matches
+  if (queryWords.length === 1) {
+    return coverage === 1 ? 0.85 : 0;
+  }
+
+  // Reject weak matches
+  if (coverage < 0.67) return 0;
+
+  // Reward words appearing in original order
+  let ordered = 0;
+  let lastIndex = -1;
+
+  for (const word of queryWords) {
+
+    const index = lineWords.findIndex(
+      (existing, i) =>
+        i > lastIndex && wordMatches(word, existing)
+    );
+
+    if (index !== -1) {
+      ordered++;
+      lastIndex = index;
+    }
+
+  }
+
+  const orderScore = ordered / queryWords.length;
+
+  return (coverage * 0.75) + (orderScore * 0.25);
+}
+
+
+// ============================================
+// MAIN SMART SEARCH
+// ============================================
+
+function findMatches(input) {
+
+  const q = norm(input);
+
+  if (!q || Array.from(q).length < 2) {
+
+    render([]);
+
+    $("count").textContent = "Enter a lyric to search";
+
+    return;
+  }
+
+  const ranked = [];
+
+  for (const song of songs) {
+
+    const lines = (song.lyrics || "")
+      .split(/\r?\n/)
+      .map(line => line.trim())
+      .filter(Boolean);
+
+    let best = 0;
+    let matched = "";
+
+    // Search every individual lyric line
+    for (const line of lines) {
+
+      const result = lineScore(q, line);
+
+      if (result > best) {
+        best = result;
+        matched = line;
+      }
+
+      if (best === 1) break;
+
+    }
+
+    // Keep relevant songs only
+    if (best >= 0.60) {
+
+      ranked.push({
+        ...song,
+        best,
+        matched
+      });
+
+    }
+
+  }
+
+  // Rank results from best to lowest
+  ranked.sort((a, b) => {
+
+    if (b.best !== a.best) {
+      return b.best - a.best;
+    }
+
+    return (a.title || "").localeCompare(b.title || "");
+
+  });
+
+  render(ranked.slice(0, 10), q);
+}
+
+
+// ============================================
+// DISPLAY RESULTS
+// ============================================
+
+function render(items, q = "") {
+
+  $("count").textContent = q
+    ? `${items.length} matching song${items.length === 1 ? "" : "s"}`
+    : `${songs.length.toLocaleString()} songs loaded`;
+
+  const host = $("results");
+
+  host.innerHTML = "";
+
+  if (!items.length) {
+
+    host.innerHTML = `
+      <div class="empty">
+        ${
+          q
+          ? "No close match found. Try a longer lyric line or different words."
+          : "Search results will appear here."
+        }
+      </div>
+    `;
+
+    return;
+  }
+
+  items.forEach(s => {
+
+    const el = document.createElement("div");
+    el.className = "result";
+
+    const top = document.createElement("div");
+    top.className = "resulttop";
+
+    const left = document.createElement("div");
+
+    const title = document.createElement("div");
+    title.className = "songtitle";
+    title.textContent = s.title || "Untitled song";
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+
+    meta.textContent = [
+      s.artist,
+      s.author,
+      s.number,
+      s.category
+    ].filter(Boolean).join(" · ") || "Tamil Christian song";
+
+    left.append(title, meta);
+
+    const match = document.createElement("span");
+    match.className = "match";
+
+    match.textContent = q
+      ? `${Math.round(s.best * 100)}% match`
+      : "Library";
+
+    top.append(left, match);
+
+    const lyric = document.createElement("div");
+    lyric.className = "lyric";
+
+    lyric.textContent =
+      s.matched ||
+      ((s.lyrics || "").split("\n")[0] || "");
+
+    const open = document.createElement("button");
+    open.className = "open";
+    open.textContent = "View complete song";
+
+    open.onclick = () => showSong(s);
+
+    el.append(top, lyric, open);
+
+    host.append(el);
+
+  });
+
+}
+
+
+// ============================================
+// FULL SONG VIEW
+// ============================================
+
+function showSong(s) {
+
+  $("songDetail").innerHTML = "";
+
+  const h = document.createElement("h2");
+  h.textContent = s.title || "Untitled song";
+
+  const p = document.createElement("p");
+
+  p.style.marginTop = "8px";
+  p.style.whiteSpace = "pre-wrap";
+
+  p.textContent = s.lyrics || "";
+
+  $("songDetail").append(h, p);
+
+  $("songDialog").showModal();
+}
+
+
+// ============================================
+// VOICE RECOGNITION
+// ============================================
+
+async function startRecognition(mode) {
+
+  const SR =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!window.isSecureContext) {
+
+    $("status").textContent =
+      "Microphone requires a secure HTTPS website.";
+
+    return;
+  }
+
+  if (
+    !navigator.mediaDevices ||
+    !navigator.mediaDevices.getUserMedia
+  ) {
+
+    $("status").textContent =
+      "Microphone access is unavailable in this browser.";
+
+    return;
+  }
+
+  if (!SR) {
+
+    $("status").textContent =
+      "Speech recognition unavailable. Try current Chrome.";
+
+    return;
+  }
+
+  if (recognition) {
+
+    try {
+      recognition.stop();
+    } catch(e) {}
+
+    recognition = null;
+  }
+
+  $("status").textContent =
+    "Requesting microphone permission…";
+
+  let stream;
+
+  try {
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: true
+    });
+
+    stream.getTracks().forEach(track => track.stop());
+
+  } catch(err) {
+
+    const reason =
+      err.name === "NotAllowedError"
+      ? "Microphone permission blocked. Check browser settings."
+
+      : err.name === "NotFoundError"
+      ? "No microphone found."
+
+      : err.name === "NotReadableError"
+      ? "Microphone is busy in another application."
+
+      : "Could not access microphone.";
+
+    $("status").textContent = reason;
+
+    return;
+  }
+
+  currentMode = mode;
+
+  recognition = new SR();
+
+  recognition.lang = "ta-IN";
+  recognition.continuous = false;
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 4;
+
+  $("status").textContent =
+    mode === "sing"
+    ? "Listening for sung words…"
+    : "Listening…";
+
+  $("speakBtn").classList.toggle(
+    "active",
+    mode === "speak"
+  );
+
+  $("singBtn").classList.toggle(
+    "active",
+    mode === "sing"
+  );
+
+  recognition.onresult = e => {
+
+    let finalText = "";
+    let interim = "";
+
+    for (
+      let i = e.resultIndex;
+      i < e.results.length;
+      i++
+    ) {
+
+      let t = e.results[i][0].transcript;
+
+      if (e.results[i].isFinal) {
+        finalText += t;
+      } else {
+        interim += t;
+      }
+
+    }
+
+    $("query").value =
+      (finalText || interim).trim();
+
+    if (finalText) {
+
+      $("status").textContent =
+        "Searching recognised Tamil words…";
+
+      findMatches(finalText);
+
+    } else {
+
+      $("status").textContent =
+        "Hearing: " + interim;
+
+    }
+
+  };
+
+  recognition.onerror = e => {
+
+    $("status").textContent =
+      e.error === "not-allowed"
+      ? "Speech recognition blocked. Check microphone permission."
+      : "Voice recognition issue: " + e.error;
+
+  };
+
+  recognition.onend = () => {
+
+    $("speakBtn").classList.remove("active");
+    $("singBtn").classList.remove("active");
+
+    if (
+      $("status").textContent === "Listening…" ||
+      $("status").textContent === "Listening for sung words…"
+    ) {
+
+      $("status").textContent = "Listening stopped.";
+
+    }
+
+  };
+
+  try {
+
+    recognition.start();
+
+  } catch(err) {
+
+    $("status").textContent =
+      "Could not start voice recognition. Try again.";
+
+  }
+
+}
+
+
+// ============================================
+// BUTTON EVENTS
+// ============================================
+
+$("speakBtn").onclick = () =>
+  startRecognition("speak");
+
+$("singBtn").onclick = () =>
+  startRecognition("sing");
+
+$("closeSong").onclick = () =>
+  $("songDialog").close();
+
+
+// ============================================
+// SPEECH SUPPORT STATUS
+// ============================================
+
+$("speechSupport").textContent =
+  (
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition
+  )
+  ? (
+      window.isSecureContext
+      ? "Voice available"
+      : "HTTPS required"
+    )
+  : "Try Chrome for voice search";
+
+
+// ============================================
+// SEARCH INPUT
+// ============================================
+
+let searchTimer;
+
+$("query").addEventListener("input", e => {
+
+  clearTimeout(searchTimer);
+
+  const q = e.target.value.trim();
+
+  searchTimer = setTimeout(() => {
+
+    if (q.length >= 2) {
+
+      findMatches(q);
+
+    } else {
+
+      render([]);
+
+      $("count").textContent =
+        "Enter a lyric to search";
+
+    }
+
+  }, 250);
+
+});
+
+
+// ============================================
+// LOAD HOLYRICS DATABASE
+// ============================================
+
+async function loadHolyricsLibrary() {
+
+  try {
+
+    $("status").textContent =
+      "Loading your song library…";
+
+    const response = await fetch(
+      "./paadal_finder_database.json"
+    );
+
+    if (!response.ok) {
+
+      throw new Error("Database file not found.");
+
+    }
+
+    const data = await response.json();
+
+    songs = normaliseSongs(data);
+
+    $("status").textContent =
+      `Ready · ${songs.length.toLocaleString()} songs loaded`;
+
+    render([]);
+
+  } catch(err) {
+
+    $("status").textContent =
+      "Could not load song database. Check that paadal_finder_database.json is hosted beside index.html.";
+
+    $("count").textContent = "Database unavailable";
+
+    render([]);
+
+  }
+
+}
+
+
+// ============================================
+// DATABASE NORMALISATION
+// ============================================
+
+function normaliseSongs(data) {
+
+  let arr = Array.isArray(data)
+    ? data
+    : (
+        data.songs ||
+        data.items ||
+        data.data ||
+        []
+      );
+
+  if (!Array.isArray(arr)) return [];
+
+  return arr.map((x, i) => {
+
+    if (typeof x === "string") {
+
+      return {
+        id: i,
+        title: "Song " + (i + 1),
+        lyrics: x
+      };
+
+    }
+
+    const lyricValue = x.lyrics;
+
+    const lyricText =
+      typeof lyricValue === "string"
+      ? lyricValue
+
+      : (
+          lyricValue?.full_text ||
+          (
+            (lyricValue?.paragraphs || [])
+              .map(p => p.text || "")
+              .join("\n")
+          )
+        );
+
+    return {
+
+      id: x.id ?? i,
+
+      title:
+        x.title ||
+        x.name ||
+        x.songName ||
+        x.song_name ||
+        x.titulo ||
+        "Song " + (i + 1),
+
+      artist: x.artist || "",
+      author: x.author || "",
+
+      number:
+        x.number ||
+        x.code ||
+        x.songNumber ||
+        "",
+
+      category:
+        x.category ||
+        x.type ||
+        "",
+
+      lyrics:
+        lyricText ||
+        x.text ||
+        x.content ||
+        x.words ||
+        x.songLyrics ||
+        ""
+
+    };
+
+  }).filter(x => x.lyrics);
+
+}
+
+
+// ============================================
+// INITIALISE APPLICATION
+// ============================================
+
+loadHolyricsLibrary();
+
+</script>
+
+</body>
+</html>
